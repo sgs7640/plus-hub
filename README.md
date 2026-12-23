@@ -21,7 +21,8 @@ plus-hub/
 │   ├── qr-hub.svg/.png   통합 홈 QR (https://sgs7640.github.io/plus-hub/)
 │   ├── qr-happy.svg/.png 행복플러스 QR (https://sgs7640.github.io/plus-hub/happy/)
 │   ├── qr-hanwoo.svg/.png 한우플러스 QR (https://sgs7640.github.io/hanwoo-ai-insight/)
-│   └── qr-money.svg/.png 머니플러스 QR (https://sgs7640.github.io/ai-life-benefit/)
+│   ├── qr-money.svg/.png 머니플러스 QR (https://sgs7640.github.io/ai-life-benefit/)
+│   └── qr-feedback.svg/.png 1:1 카톡 오픈채팅 의견함 QR (https://open.kakao.com/o/srFDDH2i)
 ├── promo/
 │   ├── a4-flyer.html     A4 홍보물 (인쇄 CSS, 실제 QR·주소 삽입 완료 v1.0)
 │   └── business-card.html 명함 90×50mm 앞/뒷면 (인쇄 CSS, 실제 QR·주소 삽입 완료 v1.0)
@@ -46,16 +47,17 @@ plus-hub/
 
 - `index.html`
   ```js
-  var FEEDBACK_LINK = "";
+  var FEEDBACK_LINK = "https://open.kakao.com/o/srFDDH2i";
   ```
 - `happy/index.html`
   ```js
-  var FEEDBACK_LINK = "";
+  var FEEDBACK_LINK = "https://open.kakao.com/o/srFDDH2i";
   ```
 
-구글폼 주소나 카카오톡 오픈채팅 주소가 준비되면 위 문자열 한 줄에 URL만 넣으면 `[data-feedback-link]` 버튼에 모두 적용됩니다(새 창으로 열림).
-지금은 비어 있어서 버튼을 누르면 "간편 의견함은 곧 연결됩니다 · 12/28 대면 홍보 전 오픈" 안내 토스트가 뜹니다.
-`promo/a4-flyer.html`의 피드백 밴드 QR 자리(`의견함 곧 오픈`)도 같은 링크가 정해지면 QR로 교체합니다.
+지금은 **카카오톡 1:1 오픈채팅 의견함**(`https://open.kakao.com/o/srFDDH2i`)으로 새 창(`target="_blank" rel="noopener"`)에서 바로 열립니다.
+주소를 바꿀 때는 위 문자열 한 줄의 URL만 고치면 `[data-feedback-link]` 버튼에 모두 적용됩니다.
+값을 비워 두면 버튼을 누를 때 "간편 의견함은 곧 연결됩니다" 안내 토스트가 뜨는 준비 모드로 돌아갑니다.
+`promo/a4-flyer.html`의 피드백 밴드 QR도 같은 링크의 `assets/qr-feedback.svg`로 연결되어 있습니다.
 
 ## QR 코드 다시 만들기
 
@@ -68,8 +70,9 @@ import segno
 items = {
     'qr-hub':    'https://sgs7640.github.io/plus-hub/',
     'qr-happy':  'https://sgs7640.github.io/plus-hub/happy/',
-    'qr-hanwoo': 'https://sgs7640.github.io/hanwoo-ai-insight/',
-    'qr-money':  'https://sgs7640.github.io/ai-life-benefit/',
+    'qr-hanwoo':   'https://sgs7640.github.io/hanwoo-ai-insight/',
+    'qr-money':    'https://sgs7640.github.io/ai-life-benefit/',
+    'qr-feedback': 'https://open.kakao.com/o/srFDDH2i',
 }
 for name, url in items.items():
     q = segno.make(url, error='q')
