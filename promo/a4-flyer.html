@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>플러스 시리즈 A4 홍보물</title>
+<style>
+  @page{size:A4;margin:0}
+  :root{
+    --green-950:#002A1D;--green-900:#003B29;--green-700:#0B5D3F;
+    --gold:#FFC400;--gold-soft:#FFF3C4;--mint:#E7F3ED;
+    --ink:#12251D;--muted:#586C62;--line:#DCE7E1;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:#DDE4E0;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+
+  /* 화면 전용 안내 바 (인쇄 시 사라짐) */
+  .toolbar{
+    position:sticky;top:0;z-index:10;display:flex;gap:12px;align-items:center;justify-content:center;
+    flex-wrap:wrap;padding:12px 16px;background:#0F1F18;color:#DCE9E3;font-size:14px;line-height:1.5;
+  }
+  .toolbar b{color:var(--gold)}
+  .toolbar button{
+    min-height:44px;padding:0 18px;border:0;border-radius:12px;
+    background:var(--gold);color:#241D00;font-weight:900;font-size:15px;cursor:pointer;
+    font-family:inherit;
+  }
+  .toolbar a{color:#fff;font-weight:700}
+
+  .sheet{
+    width:210mm;height:297mm;margin:18px auto;background:#fff;position:relative;overflow:hidden;
+    display:flex;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,.25);
+  }
+  @media print{
+    body{background:#fff}
+    .toolbar{display:none}
+    .sheet{margin:0;height:296mm;box-shadow:none;break-after:page;page-break-after:always}
+  }
+
+  /* ── 상단 그린 밴드 ── */
+  .top{
+    flex:none;height:60mm;padding:11mm 13mm 10mm;color:#fff;position:relative;overflow:hidden;
+    background:linear-gradient(150deg,#0A6646 0%,var(--green-900) 54%,var(--green-950) 100%);
+    display:flex;flex-direction:column;justify-content:flex-end;
+  }
+  .top::after{
+    content:"";position:absolute;right:-24mm;top:-30mm;width:96mm;height:96mm;border-radius:50%;
+    background:radial-gradient(circle, rgba(255,196,0,.30), transparent 68%);
+  }
+  .top > *{position:relative;z-index:1}
+  .top-row{display:flex;align-items:center;gap:3mm;margin-bottom:5mm}
+  .plus{
+    display:grid;place-items:center;width:9mm;height:9mm;border-radius:3mm;
+    background:var(--gold);color:var(--green-900);font-size:18pt;font-weight:900;line-height:1;
+  }
+  .en{font-size:9pt;font-weight:900;letter-spacing:.22em;color:var(--gold)}
+  .draft{
+    margin-left:auto;font-size:7.5pt;font-weight:800;letter-spacing:.04em;
+    border:.3mm solid rgba(255,255,255,.45);color:#CFE3DA;padding:1mm 2.6mm;border-radius:99px;
+  }
+  .top h1{margin:0 0 1.5mm;font-size:33pt;line-height:1.12;letter-spacing:-.03em;font-weight:900}
+  .top .sub{margin:0;font-size:12.5pt;color:#CBE1D7;font-weight:700;letter-spacing:-.01em}
+
+  /* ── 본문 ── */
+  .body{flex:1;display:flex;flex-direction:column;gap:5mm;padding:9mm 12mm 7mm}
+
+  .svc{
+    flex:none;height:44mm;display:flex;align-items:center;gap:5mm;
+    border:.4mm solid var(--line);border-radius:5mm;padding:4.5mm 5mm;
+    background:linear-gradient(180deg,#FFFFFF,#F7FBF9);
+  }
+  .svc .logo{flex:none;width:24mm;height:24mm;border-radius:6mm;display:block;box-shadow:0 1mm 3mm rgba(0,59,41,.2)}
+  .svc-txt{flex:1;min-width:0}
+  .svc .row{display:flex;align-items:center;gap:2.5mm;margin-bottom:1mm}
+  .badge{
+    display:inline-block;font-size:10pt;font-weight:900;line-height:1.3;
+    background:var(--gold);color:#2A2100;padding:.6mm 2.6mm;border-radius:99px;
+  }
+  .nm{font-size:11pt;font-weight:800;color:var(--muted)}
+  .sl{margin:0 0 1mm;font-size:16pt;font-weight:900;letter-spacing:-.02em;line-height:1.25}
+  .ds{margin:0 0 1.6mm;font-size:9.5pt;color:var(--muted);line-height:1.45}
+  .url{margin:0;font-size:9pt;font-weight:800;color:var(--green-700);letter-spacing:.005em}
+
+  .qr{
+    flex:none;width:30mm;height:30mm;border:.4mm solid var(--line);border-radius:4mm;
+    background:#fff;padding:1.2mm;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  }
+  .qr img{display:block;width:100%;height:100%;object-fit:contain}
+  /* 의견함 링크 연결 전 준비 안내 박스 */
+  .qr--soon{
+    flex-direction:column;text-align:center;gap:1mm;padding:2mm;color:var(--muted);
+    font-size:7pt;line-height:1.4;border:.5mm dashed #8FB3A3;background:#F6FAF8;
+  }
+  .qr--soon b{font-size:8.5pt;color:var(--green-700);font-weight:900}
+
+  /* ── 피드백 밴드 ── */
+  .feedback-band{
+    flex:1;min-height:26mm;display:flex;align-items:center;gap:5mm;
+    border-radius:5mm;padding:4mm 5mm;color:#fff;position:relative;overflow:hidden;
+    background:linear-gradient(150deg,#00553B,var(--green-900) 60%,var(--green-950));
+  }
+  .feedback-band::after{
+    content:"";position:absolute;right:-12mm;top:-16mm;width:52mm;height:52mm;border-radius:50%;
+    background:radial-gradient(circle, rgba(255,196,0,.24), transparent 68%);
+  }
+  .feedback-band > *{position:relative;z-index:1}
+  .fb-txt{flex:1;min-width:0}
+  .fb-kicker{display:inline-block;font-size:8.5pt;font-weight:900;letter-spacing:.08em;color:var(--gold)}
+  .feedback-band h2{margin:.8mm 0 1mm;font-size:17pt;font-weight:900;letter-spacing:-.02em;line-height:1.25}
+  .feedback-band p{margin:0;font-size:9.5pt;color:#CFE3DA;line-height:1.5}
+  .qr--dark{
+    width:24mm;height:24mm;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.45);color:#B9D5C9;
+  }
+  .qr--dark b{color:var(--gold)}
+
+  /* ── 하단 ── */
+  .foot{
+    flex:none;height:36mm;display:flex;align-items:center;gap:6mm;
+    padding:4mm 12mm 5mm;border-top:.4mm solid var(--line);background:#FBFCFA;
+  }
+  .foot .qr{width:26mm;height:26mm}
+  .foot-txt{flex:1;min-width:0}
+  .foot-url{font-size:12pt;font-weight:900;color:var(--green-900);letter-spacing:-.005em}
+  .foot-url small{font-size:8pt;font-weight:700;color:var(--muted)}
+  .foot-txt p{margin:.8mm 0 0;font-size:9pt;color:var(--muted);line-height:1.5}
+  .foot-txt .tiny{font-size:7.5pt;color:#8A9A91}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <span><b>인쇄용 완성본 v1.0</b> · QR을 찍으면 각 서비스로 바로 이동합니다.</span>
+  <button type="button" onclick="window.print()">인쇄 / PDF 저장</button>
+  <a href="../index.html">← 통합 홈 페이지 보기</a>
+</div>
+
+<div class="sheet" role="document" aria-label="플러스 시리즈 A4 홍보물">
+
+  <header class="top">
+    <div class="top-row">
+      <span class="plus" aria-hidden="true">+</span>
+      <span class="en">PLUS SERIES</span>
+      <span class="draft">v1.0 · 2026.12</span>
+    </div>
+    <h1>플러스 시리즈</h1>
+    <p class="sub">한플 · 머플 · 행플 — 매일 꺼내 쓰는 세 가지 생활 플러스</p>
+  </header>
+
+  <main class="body">
+
+    <section class="svc">
+      <img class="logo" src="../assets/logo-hanwoo.png" alt="한우플러스 로고">
+      <div class="svc-txt">
+        <div class="row"><span class="badge">한플</span><span class="nm">한우플러스</span></div>
+        <p class="sl">한우의 모든 정보, 하나의 플랫폼</p>
+        <p class="ds">한우 소비자 대표가격 · 시황 · 시장 가격 비교 · AI 시장 인사이트</p>
+        <p class="url">sgs7640.github.io/hanwoo-ai-insight/</p>
+      </div>
+      <div class="qr"><img src="../assets/qr-hanwoo.svg" alt="한플 한우플러스 바로가기 QR 코드"></div>
+    </section>
+
+    <section class="svc">
+      <img class="logo" src="../assets/logo-money.png" alt="머니플러스 로고">
+      <div class="svc-txt">
+        <div class="row"><span class="badge">머플</span><span class="nm">머니플러스</span></div>
+        <p class="sl">오늘의 절약, 내일의 자산</p>
+        <p class="ds">생활비 절약 · 정부지원금 · 미래자산 설계 · 금융 혜택</p>
+        <p class="url">sgs7640.github.io/ai-life-benefit/</p>
+      </div>
+      <div class="qr"><img src="../assets/qr-money.svg" alt="머플 머니플러스 바로가기 QR 코드"></div>
+    </section>
+
+    <section class="svc">
+      <img class="logo" src="../assets/logo-happy.png" alt="행복플러스 로고">
+      <div class="svc-txt">
+        <div class="row"><span class="badge">행플</span><span class="nm">행복플러스</span></div>
+        <p class="sl">생활에 행복을 더하다</p>
+        <p class="ds">복지 · 여행 · 여가 콘텐츠 · 유튜브 「시돈돈시」 · 틱톡 @kaisi019</p>
+        <p class="url">sgs7640.github.io/plus-hub/happy/</p>
+      </div>
+      <div class="qr"><img src="../assets/qr-happy.svg" alt="행플 행복플러스 바로가기 QR 코드"></div>
+    </section>
+
+    <section class="feedback-band">
+      <div class="fb-txt">
+        <span class="fb-kicker">간편 피드백</span>
+        <h2>핵심회원 60명 1분 의견함</h2>
+        <p>불편한 점, 있으면 좋겠는 기능을 한 줄로 남겨주세요. 남겨주신 의견은 다음 업데이트에 그대로 참고합니다.</p>
+      </div>
+      <div class="qr qr--soon qr--dark"><b>의견함 곧 오픈</b><span>12/28 대면 홍보 전<br>연결 예정</span></div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="qr"><img src="../assets/qr-hub.svg" alt="플러스 시리즈 통합 홈 QR 코드"></div>
+    <div class="foot-txt">
+      <div class="foot-url">https://sgs7640.github.io/plus-hub/</div>
+      <p>스마트폰 홈 화면에 추가하면 앱처럼 바로 열립니다. · 회원 정보를 무단 수집하지 않으며, 링크와 기본 안내만 제공합니다.</p>
+      <p class="tiny">※ 간편 의견함(1분 의견 남기기)은 12/28 대면 홍보 전에 오픈됩니다.</p>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

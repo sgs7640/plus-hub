@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>행복플러스 | 생활에 행복을 더하다</title>
+<meta name="description" content="행복플러스 — 복지·여행·여가 이야기와 유튜브 시돈돈시, 틱톡 @kaisi019 채널을 한 곳에서 만나보세요.">
+<meta name="theme-color" content="#003B29">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../assets/logo-happy.png">
+<style>
+  :root{
+    --sun:#FFC400;
+    --sun-deep:#E09A00;
+    --sun-soft:#FFF2BC;
+    --leaf:#0B5D3F;
+    --leaf-deep:#003B29;
+    --ink:#22302A;
+    --muted:#5F6E65;
+    --line:#F1E2B8;
+    --card:#FFFFFF;
+    --shadow:0 12px 30px rgba(128,92,0,.11), 0 2px 5px rgba(128,92,0,.06);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    font-size:17px;line-height:1.62;color:var(--ink);
+    background:
+      radial-gradient(560px 360px at 108% -70px, rgba(255,196,0,.50), transparent 70%),
+      radial-gradient(460px 320px at -16% 240px, rgba(255,170,80,.20), transparent 70%),
+      linear-gradient(180deg,#FFFDF6 0%,#FFF8E5 46%,#FFF4D8 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+  }
+  a{color:inherit}
+  .wrap{max-width:640px;margin:0 auto;padding:14px 18px 44px}
+
+  /* ── 상단 돌아가기 ── */
+  .topnav{display:flex;justify-content:flex-start}
+  .back{
+    display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 15px;
+    border-radius:999px;background:rgba(255,255,255,.9);border:1px solid var(--line);
+    font-size:14.5px;font-weight:800;text-decoration:none;color:var(--leaf-deep);
+    box-shadow:0 3px 8px rgba(128,92,0,.07);-webkit-tap-highlight-color:transparent;
+  }
+  .back:active{transform:scale(.97)}
+
+  /* ── 히어로 ── */
+  .hero{position:relative;text-align:center;padding:20px 8px 6px}
+  .sun{
+    position:absolute;left:50%;top:4px;transform:translateX(-50%);
+    width:min(340px,84vw);aspect-ratio:1;border-radius:50%;pointer-events:none;z-index:0;
+    background:radial-gradient(circle, rgba(255,205,40,.55) 0%, rgba(255,205,40,.24) 42%, rgba(255,225,130,0) 70%);
+  }
+  .hero > *{position:relative;z-index:1}
+  .hero-logo{
+    display:block;width:104px;height:104px;border-radius:28px;margin:0 auto 14px;
+    box-shadow:0 16px 30px rgba(0,59,41,.24), 0 0 0 6px rgba(255,255,255,.65);
+  }
+  .eyebrow{margin:0;font-size:12px;font-weight:900;letter-spacing:.22em;color:var(--sun-deep)}
+  .hero h1{margin:2px 0 4px;font-size:38px;line-height:1.2;font-weight:900;letter-spacing:-.03em;color:var(--leaf-deep)}
+  .tagline{
+    display:inline-block;margin:6px 0 10px;padding:7px 16px;border-radius:999px;
+    background:var(--sun);color:#2B2200;font-size:17px;font-weight:900;letter-spacing:-.01em;
+    box-shadow:0 6px 14px rgba(233,161,0,.28);
+  }
+  .lead{margin:4px auto 14px;max-width:440px;font-size:16px;color:var(--muted);line-height:1.65}
+  .topics{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:0;padding:0}
+  .topics li{
+    background:#fff;border:1px solid var(--line);color:#6B5300;font-size:13.5px;font-weight:800;
+    padding:6px 12px;border-radius:999px;box-shadow:0 2px 5px rgba(128,92,0,.06);
+  }
+
+  /* ── 섹션 제목 ── */
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:28px 4px 12px}
+  .sec-head h2{margin:0;font-size:20px;font-weight:900;letter-spacing:-.02em}
+  .sec-head p{margin:0;font-size:13px;color:var(--muted)}
+
+  /* ── 채널 카드 ── */
+  .channel{
+    position:relative;overflow:hidden;display:block;text-decoration:none;color:inherit;
+    background:var(--card);border-radius:26px;padding:18px 18px 16px;border:1px solid var(--line);
+    box-shadow:var(--shadow);
+    --accent:#D93025;--accent-soft:#FFEAE6;
+    -webkit-tap-highlight-color:transparent;
+    transition:transform .16s ease, box-shadow .16s ease;
+  }
+  .channel + .channel{margin-top:14px}
+  .channel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--accent)}
+  .channel--tt{--accent:#161616;--accent-soft:#E9F6F5}
+  .channel:active{transform:scale(.985)}
+  @media (hover:hover){.channel:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(128,92,0,.16)}}
+  .channel-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .channel-icon{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--accent-soft);color:var(--accent)}
+  .channel-icon svg{width:28px;height:28px}
+  .channel-id{flex:1;min-width:0}
+  .channel-kind{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.06em;color:var(--accent)}
+  .channel-id h3{margin:0;font-size:21px;font-weight:900;letter-spacing:-.02em;line-height:1.3}
+  .handle{font-size:13.5px;color:var(--muted);font-weight:700}
+  .ext{
+    flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;
+    background:var(--sun-soft);color:#6B5300;font-size:18px;font-weight:900;
+  }
+  .quote{
+    margin:0 0 8px;padding:12px 14px;border-radius:14px;border:1px solid #F6E39C;
+    background:linear-gradient(180deg,#FFF9E0,#FFF4C9);
+    font-size:16px;font-weight:700;line-height:1.55;color:#3A2F0A;
+  }
+  .channel-desc{margin:0 0 14px;font-size:14.5px;color:var(--muted);line-height:1.6}
+  .cta{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    min-height:52px;border-radius:15px;background:var(--accent);color:#fff;
+    font-size:16.5px;font-weight:900;letter-spacing:-.01em;
+  }
+  .channel--tt .cta{background:#161616}
+
+  /* ── 간편 피드백 ── */
+  .feedback{
+    margin-top:26px;padding:22px 18px 20px;text-align:center;background:#fff;
+    border:2px dashed #EDC64E;border-radius:26px;box-shadow:var(--shadow);
+  }
+  .feedback .ico{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--sun-soft);color:#7A5B00;margin-bottom:8px}
+  .feedback .ico svg{width:24px;height:24px}
+  .feedback h2{margin:0 0 6px;font-size:21px;font-weight:900;letter-spacing:-.02em;line-height:1.35;color:var(--leaf-deep)}
+  .feedback p{margin:0 0 16px;font-size:15px;color:var(--muted);line-height:1.6}
+  .btn-fb{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    min-height:56px;border-radius:16px;background:var(--leaf);color:#fff;
+    font-size:17px;font-weight:900;text-decoration:none;
+    box-shadow:0 8px 18px rgba(11,93,63,.25);-webkit-tap-highlight-color:transparent;
+  }
+  .btn-fb:active{transform:scale(.985)}
+
+  /* ── 알림 토스트 (의견함 준비 안내) ── */
+  .toast{
+    position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);
+    max-width:calc(100vw - 36px);padding:13px 18px;border-radius:14px;
+    background:var(--leaf-deep);color:#fff;font-size:14.5px;font-weight:800;line-height:1.45;
+    text-align:center;box-shadow:0 10px 28px rgba(0,0,0,.28);
+    opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;z-index:50;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ── 통합 홈으로 돌아가기 ── */
+  .home-btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    min-height:56px;padding:0 16px;margin-top:18px;border-radius:18px;
+    background:#fff;border:2px solid var(--leaf);color:var(--leaf-deep);
+    font-size:16.5px;font-weight:900;text-decoration:none;text-align:center;
+    box-shadow:0 4px 12px rgba(0,59,41,.08);-webkit-tap-highlight-color:transparent;
+  }
+  .home-btn:active{transform:scale(.985)}
+
+  footer{margin-top:28px;text-align:center;font-size:13px;color:var(--muted);line-height:1.85}
+  footer .brand{font-weight:800;color:var(--leaf-deep)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="topnav" aria-label="플러스 시리즈">
+    <a class="back" href="../index.html"><span aria-hidden="true">←</span> 플러스 시리즈 통합 홈</a>
+  </nav>
+
+  <header class="hero">
+    <div class="sun" aria-hidden="true"></div>
+    <img class="hero-logo" src="../assets/logo-happy.png" alt="행복플러스 로고" width="104" height="104">
+    <p class="eyebrow">HAPPY PLUS</p>
+    <h1>행복플러스</h1>
+    <p class="tagline">생활에 행복을 더하다</p>
+    <p class="lead">복지 · 여행 · 여가, 그리고 기분 좋은 일상 이야기.<br>작은 행복을 모아 당신의 하루에 전합니다.</p>
+    <ul class="topics" aria-label="주요 주제">
+      <li>복지</li>
+      <li>여행</li>
+      <li>여가</li>
+      <li>행플뉴스</li>
+      <li>행복톡톡</li>
+    </ul>
+  </header>
+
+  <main>
+    <section aria-labelledby="channels-title">
+      <div class="sec-head">
+        <h2 id="channels-title">행복플러스 채널</h2>
+        <p>유튜브 · 틱톡에서 「시돈돈시」로 만나요</p>
+      </div>
+
+      <!-- 유튜브 -->
+      <a class="channel" href="https://www.youtube.com/@sidondonsi" target="_blank" rel="noopener">
+        <div class="channel-top">
+          <span class="channel-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2ZM9.8 15.1V8.9L15.6 12l-5.8 3.1Z"/></svg>
+          </span>
+          <div class="channel-id">
+            <span class="channel-kind">유튜브</span>
+            <h3>시돈돈시</h3>
+            <span class="handle">@sidondonsi</span>
+          </div>
+          <span class="ext" aria-hidden="true">↗</span>
+        </div>
+        <p class="quote">“누군가에게는 미스터리한 세상, 누군가에게는 가장 따뜻한 집.”</p>
+        <p class="channel-desc">고요한 시선으로 담은 평온한 풍경과, 말하지 않아도 전해지는 따뜻한 위로를 나누는 채널입니다.</p>
+        <span class="cta">유튜브에서 보기 <span aria-hidden="true">→</span></span>
+      </a>
+
+      <!-- 틱톡 -->
+      <a class="channel channel--tt" href="https://www.tiktok.com/@kaisi019" target="_blank" rel="noopener">
+        <div class="channel-top">
+          <span class="channel-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 2h-3.1v13.1a2.7 2.7 0 1 1-2.7-2.7c.3 0 .6 0 .9.2V9.4a6 6 0 0 0-.9-.1 5.8 5.8 0 1 0 5.8 5.8V8.3a7.4 7.4 0 0 0 4.2 1.3V6.5a4.4 4.4 0 0 1-4.2-4.5Z"/></svg>
+          </span>
+          <div class="channel-id">
+            <span class="channel-kind">틱톡</span>
+            <h3>시돈돈시(t-m-time)</h3>
+            <span class="handle">@kaisi019</span>
+          </div>
+          <span class="ext" aria-hidden="true">↗</span>
+        </div>
+        <p class="quote">“행복한 시간을 만드는 데 도움을 주고 싶습니다. 향긋한 커피 한잔, 여유로운 풍경과 함께하는 행복한 시간을.”</p>
+        <p class="channel-desc">짧은 영상으로 여유와 행복의 순간을 전하는 채널입니다.</p>
+        <span class="cta">틱톡에서 보기 <span aria-hidden="true">→</span></span>
+      </a>
+    </section>
+
+    <!-- 간편 피드백 -->
+    <section class="feedback" aria-labelledby="fb-title">
+      <span class="ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+      </span>
+      <h2 id="fb-title">행복플러스에 바라는 점,<br>한 줄만 들려주세요</h2>
+      <p>더 다뤄줬으면 하는 이야기나 불편한 점을 편하게 남겨주세요.</p>
+      <a class="btn-fb" data-feedback-link href="#">의견 남기기&nbsp;&nbsp;→</a>
+    </section>
+
+    <!-- 통합 홈으로 -->
+    <a class="home-btn" href="../index.html"><span aria-hidden="true">←</span> 플러스 시리즈 통합 홈으로 돌아가기</a>
+  </main>
+
+  <footer>
+    <div class="brand">행복플러스 · 생활에 행복을 더하다</div>
+    <div>유튜브 · 틱톡 버튼은 새 창에서 열립니다.</div>
+    <div>© 2026 행복플러스</div>
+  </footer>
+</div>
+
+<div class="toast" id="feedback-toast" role="status" aria-live="polite">간편 의견함은 곧 연결됩니다 · 12/28 대면 홍보 전 오픈</div>
+
+<script>
+/* ▼ 간편 피드백 링크 — 구글폼·카카오톡 오픈채팅 주소가 준비되면 아래 한 줄에 URL만 넣으세요.
+   비어 있으면 버튼을 눌렀을 때 "곧 연결" 안내가 뜹니다. */
+var FEEDBACK_LINK = "";
+(function () {
+  var toast = document.getElementById("feedback-toast");
+  var timer;
+  document.querySelectorAll("[data-feedback-link]").forEach(function (a) {
+    if (FEEDBACK_LINK) {
+      a.href = FEEDBACK_LINK;
+      a.target = "_blank";
+      a.rel = "noopener";
+      return;
+    }
+    a.setAttribute("href", "#");
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      toast.classList.add("show");
+      clearTimeout(timer);
+      timer = setTimeout(function () { toast.classList.remove("show"); }, 3400);
+    });
+  });
+})();
+</script>
+</body>
+</html>

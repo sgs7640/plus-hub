@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>플러스 시리즈 명함 · 90×50mm</title>
+<style>
+  @page{size:A4;margin:0}
+  :root{
+    --green-950:#002A1D;--green-900:#003B29;--green-700:#0B5D3F;
+    --gold:#FFC400;--gold-soft:#FFF3C4;--mint:#E7F3ED;
+    --ink:#12251D;--muted:#586C62;--line:#DCE7E1;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:#DDE4E0;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  .toolbar{
+    position:sticky;top:0;z-index:10;display:flex;gap:12px;align-items:center;justify-content:center;
+    flex-wrap:wrap;padding:12px 16px;background:#0F1F18;color:#DCE9E3;font-size:14px;line-height:1.5;
+  }
+  .toolbar b{color:var(--gold)}
+  .toolbar button{
+    min-height:44px;padding:0 18px;border:0;border-radius:12px;
+    background:var(--gold);color:#241D00;font-weight:900;font-size:15px;cursor:pointer;font-family:inherit;
+  }
+  .toolbar a{color:#fff;font-weight:700}
+
+  /* A4 모의 시트 */
+  .sheet{
+    width:210mm;height:297mm;margin:18px auto;background:#fff;position:relative;overflow:hidden;
+    box-shadow:0 12px 40px rgba(0,0,0,.25);
+  }
+  .sheet-label{
+    position:absolute;top:6mm;left:14mm;right:14mm;display:flex;justify-content:space-between;
+    font-size:8pt;color:#8A9A91;letter-spacing:.02em;
+  }
+  @media print{
+    body{background:#fff}
+    .toolbar{display:none}
+    .sheet{margin:0;height:296mm;box-shadow:none;break-after:page;page-break-after:always}
+  }
+
+  .cards{display:flex;flex-wrap:wrap;gap:6mm;padding:16mm 14mm 0}
+
+  /* 명함 90 × 50 mm */
+  .card{
+    flex:none;width:90mm;height:50mm;border-radius:3mm;overflow:hidden;position:relative;
+    box-shadow:0 1mm 4mm rgba(0,0,0,.18);
+  }
+  .card-label{
+    font-size:7pt;color:#8A9A91;text-align:center;margin-top:2mm;width:90mm;letter-spacing:.02em;
+  }
+  .card-wrap{width:90mm}
+
+  /* ── 앞면 ── */
+  .front{
+    background:linear-gradient(150deg,#0A6646 0%,var(--green-900) 52%,var(--green-950) 100%);
+    color:#fff;padding:6mm 7mm 5.5mm;display:flex;flex-direction:column;
+  }
+  .front::after{
+    content:"";position:absolute;right:-14mm;top:-16mm;width:52mm;height:52mm;border-radius:50%;
+    background:radial-gradient(circle, rgba(255,196,0,.30), transparent 68%);
+  }
+  .front > *{position:relative;z-index:1}
+  .f-top{display:flex;align-items:center;gap:2.2mm;margin-bottom:auto}
+  .f-plus{
+    display:grid;place-items:center;width:7mm;height:7mm;border-radius:2.4mm;
+    background:var(--gold);color:var(--green-900);font-size:14pt;font-weight:900;line-height:1;
+  }
+  .f-en{font-size:7.5pt;font-weight:900;letter-spacing:.22em;color:var(--gold)}
+  .f-title{font-size:21pt;font-weight:900;letter-spacing:-.03em;line-height:1.15}
+  .f-sub{margin-top:1.4mm;font-size:8.5pt;font-weight:700;color:#CBE1D7;letter-spacing:-.01em}
+  .f-url{margin-top:auto;font-size:8.5pt;font-weight:800;color:var(--gold);letter-spacing:.005em}
+
+  /* ── 뒷면 ── */
+  .back{
+    background:#FBFCFA;border:.4mm solid var(--line);padding:4mm 5mm 3.6mm;
+    display:flex;flex-direction:column;
+  }
+  .b-main{display:flex;gap:3mm;flex:1;min-height:0}
+  .b-rows{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;padding:.6mm 0}
+  .b-row{display:flex;align-items:center;gap:2.2mm}
+  .b-row img{flex:none;width:8mm;height:8mm;border-radius:2.2mm;display:block}
+  .b-txt{min-width:0;line-height:1.25}
+  .b-name{display:block;font-size:8pt;font-weight:900;letter-spacing:-.01em;color:var(--ink)}
+  .b-name em{font-style:normal;color:var(--green-700);margin-right:1.4mm}
+  .b-sl{display:block;font-size:6.3pt;color:var(--muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .b-qr{
+    flex:none;width:17mm;height:17mm;border-radius:2.5mm;
+    background:#fff;border:.3mm solid var(--line);padding:.8mm;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .b-qr img{display:block;width:100%;height:100%;object-fit:contain}
+  .b-foot{
+    margin-top:2mm;padding-top:1.6mm;border-top:.3mm solid var(--line);
+    display:flex;justify-content:space-between;gap:2mm;font-size:5.8pt;color:var(--muted);font-weight:700;
+  }
+  .b-foot b{color:var(--green-900);font-weight:900}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <span><b>인쇄용 완성본 v1.0</b> · 90×50mm 명함 앞/뒷면</span>
+  <button type="button" onclick="window.print()">인쇄 / PDF 저장</button>
+  <a href="../index.html">← 통합 홈 페이지 보기</a>
+</div>
+
+<div class="sheet" role="document" aria-label="명함 앞뒷면">
+
+  <div class="sheet-label">
+    <span>플러스 시리즈 명함 · 90 × 50 mm</span>
+    <span>QR 코드는 실제 배포 주소(sgs7640.github.io/plus-hub/)로 연결됩니다.</span>
+  </div>
+
+  <div class="cards">
+
+    <!-- 앞면 -->
+    <div class="card-wrap">
+      <div class="card front">
+        <div class="f-top">
+          <span class="f-plus" aria-hidden="true">+</span>
+          <span class="f-en">PLUS SERIES</span>
+        </div>
+        <div class="f-title">플러스 시리즈</div>
+        <div class="f-sub">한플 한우플러스 · 머플 머니플러스 · 행플 행복플러스</div>
+        <div class="f-url">sgs7640.github.io/plus-hub/</div>
+      </div>
+      <div class="card-label">앞면</div>
+    </div>
+
+    <!-- 뒷면 -->
+    <div class="card-wrap">
+      <div class="card back">
+        <div class="b-main">
+          <div class="b-rows">
+            <div class="b-row">
+              <img src="../assets/logo-hanwoo.png" alt="">
+              <span class="b-txt">
+                <span class="b-name"><em>한플</em>한우플러스</span>
+                <span class="b-sl">한우의 모든 정보, 하나의 플랫폼</span>
+              </span>
+            </div>
+            <div class="b-row">
+              <img src="../assets/logo-money.png" alt="">
+              <span class="b-txt">
+                <span class="b-name"><em>머플</em>머니플러스</span>
+                <span class="b-sl">오늘의 절약, 내일의 자산</span>
+              </span>
+            </div>
+            <div class="b-row">
+              <img src="../assets/logo-happy.png" alt="">
+              <span class="b-txt">
+                <span class="b-name"><em>행플</em>행복플러스</span>
+                <span class="b-sl">생활에 행복을 더하다</span>
+              </span>
+            </div>
+          </div>
+          <div class="b-qr"><img src="../assets/qr-hub.svg" alt="플러스 시리즈 통합 홈 QR 코드"></div>
+        </div>
+        <div class="b-foot">
+          <span><b>한 곳에서 한 번에</b> · sgs7640.github.io/plus-hub/</span>
+          <span>@sidondonsi · @kaisi019</span>
+        </div>
+      </div>
+      <div class="card-label">뒷면</div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
