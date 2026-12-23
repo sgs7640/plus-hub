@@ -128,8 +128,8 @@
     letter-spacing:.05em;color:var(--gold);
   }
   .feedback .kicker svg{width:16px;height:16px}
-  .feedback h2{margin:6px 0 8px;font-size:22px;line-height:1.32;letter-spacing:-.02em;font-weight:900}
-  .feedback p{margin:0 0 16px;font-size:15px;color:#CFE3DA;line-height:1.6}
+  .feedback h2{margin:6px 0 8px;font-size:22px;line-height:1.32;letter-spacing:-.02em;font-weight:900;word-break:keep-all;text-wrap:balance}
+  .feedback p{margin:0 0 16px;font-size:15px;color:#CFE3DA;line-height:1.6;word-break:keep-all;text-wrap:pretty}
   .btn{
     display:flex;align-items:center;justify-content:center;gap:8px;
     min-height:56px;padding:0 18px;border-radius:16px;
@@ -138,7 +138,7 @@
   }
   .btn-gold{background:var(--gold);color:#241D00;box-shadow:0 6px 16px rgba(0,0,0,.20)}
   .btn-gold:active{transform:scale(.985)}
-  .feedback .fine{margin:11px 0 0;font-size:13px;color:#A9C8BA;text-align:center}
+  .feedback .fine{margin:11px 0 0;font-size:13px;color:#A9C8BA;text-align:center;word-break:keep-all;text-wrap:pretty}
 
   /* ── 알림 토스트 (의견함 준비 안내) ── */
   .toast{
@@ -267,7 +267,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-3.6-.7L3 21l1.5-4.6A8 8 0 0 1 3 11.5 8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5Z"/></svg>
         간편 피드백
       </span>
-      <h2 id="feedback-title">핵심회원 60명<br>1분 의견함</h2>
+      <h2 id="feedback-title">간편 1분 의견함</h2>
       <p>불편한 점, 있으면 좋겠는 기능까지 — 한 줄이면 충분합니다. 남겨주신 의견은 다음 업데이트에 그대로 참고합니다.</p>
       <a class="btn btn-gold" data-feedback-link href="#">
         1분 의견 남기기&nbsp;&nbsp;→
