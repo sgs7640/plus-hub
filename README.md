@@ -12,7 +12,7 @@
 plus-hub/
 ├── index.html            플러스 시리즈 통합 홈 (한플 · 머플 · 행플 카드, 피드백, 홈 화면 추가 안내, 개인정보 안내)
 ├── happy/
-│   └── index.html        행복플러스 홈 (유튜브 @sidondonsi · 틱톡 @kaisi019 큰 카드 버튼, 피드백, 통합 홈 돌아가기)
+│   └── index.html        행복플러스 홈 (유튜브 · 틱톡 @sidonshi 큰 카드 버튼, 피드백, 통합 홈 돌아가기)
 ├── assets/
 │   ├── logo-hanwoo.png   한우플러스 로고
 │   ├── logo-money.png    머니플러스 로고
@@ -36,7 +36,7 @@ plus-hub/
 |---|---|---|
 | 한플 한우플러스 | https://sgs7640.github.io/hanwoo-ai-insight/ | GitHub Pages · 라이브 200 확인 · 타이틀 `한우플러스 V5.8.16` |
 | 머플 머니플러스 | https://sgs7640.github.io/ai-life-benefit/ | GitHub Pages · 라이브 200 확인 · 타이틀 `AI 머니플러스 V6.3.7` |
-| 행플 행복플러스 | https://sgs7640.github.io/plus-hub/happy/ | 이 사이트 안 · 유튜브 https://www.youtube.com/@sidondonsi · 틱톡 https://www.tiktok.com/@kaisi019 |
+| 행플 행복플러스 | https://sgs7640.github.io/plus-hub/happy/ | 이 사이트 안 · 유튜브 https://www.youtube.com/@sidonshi · 틱톡 https://www.tiktok.com/@sidonshi |
 | 통합 홈 | https://sgs7640.github.io/plus-hub/ | 이 저장소 (`plus-hub`) |
 | A4 홍보물 | https://sgs7640.github.io/plus-hub/promo/a4-flyer.html | 인쇄 / PDF 저장 가능 |
 | 명함 | https://sgs7640.github.io/plus-hub/promo/business-card.html | 90×50mm 앞/뒷면 |
