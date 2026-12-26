@@ -153,6 +153,24 @@
   }
   .home-btn:active{transform:scale(.985)}
 
+  /* ── 플러스 시리즈 바로가기 ── */
+  .series{margin-top:26px}
+  .series-list{display:grid;gap:10px}
+  .series-link{
+    display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;
+    background:var(--card);border:1px solid var(--line);box-shadow:0 4px 12px rgba(128,92,0,.07);
+    text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent;
+  }
+  .series-link:active{transform:scale(.985)}
+  .series-link img{flex:none;width:46px;height:46px;border-radius:12px;object-fit:contain;background:#fff}
+  .series-mark{
+    flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;
+    background:var(--leaf-deep);color:var(--sun);font-size:26px;font-weight:400;line-height:1;
+  }
+  .series-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .series-copy strong{font-size:17px;font-weight:900;letter-spacing:-.02em;color:var(--leaf-deep)}
+  .series-copy small{font-size:13px;color:var(--muted);line-height:1.4}
+
   footer{margin-top:28px;text-align:center;font-size:13px;color:var(--muted);line-height:1.85}
   footer .brand{font-weight:800;color:var(--leaf-deep)}
 </style>
@@ -232,6 +250,31 @@
       <h2 id="fb-title">행복플러스에 바라는 점,<br>한 줄만 들려주세요</h2>
       <p>더 다뤄줬으면 하는 이야기나 불편한 점을 편하게 남겨주세요.<br>카카오톡 1:1 오픈채팅 의견함으로 바로 연결됩니다.</p>
       <a class="btn-fb" data-feedback-link href="#">의견 남기기&nbsp;&nbsp;→</a>
+    </section>
+
+    <!-- 플러스 시리즈 -->
+    <section class="series" aria-labelledby="series-title">
+      <div class="sec-head">
+        <h2 id="series-title">플러스 시리즈</h2>
+        <p>시간의 가치를 더하는 세 가지</p>
+      </div>
+      <div class="series-list">
+        <a class="series-link" href="https://sgs7640.github.io/ai-life-benefit/" target="_blank" rel="noopener noreferrer">
+          <img src="../assets/logo-money.png" alt="머니플러스 로고" width="46" height="46">
+          <span class="series-copy"><strong>머니플러스</strong><small>모으고, 불리고, 돈이 일하는 삶</small></span>
+          <span class="ext" aria-hidden="true">↗</span>
+        </a>
+        <a class="series-link" href="https://sgs7640.github.io/hanwoo-ai-insight/" target="_blank" rel="noopener noreferrer">
+          <img src="../assets/logo-hanwoo.png" alt="한우플러스 로고" width="46" height="46">
+          <span class="series-copy"><strong>한우플러스</strong><small>한우의 모든 정보</small></span>
+          <span class="ext" aria-hidden="true">↗</span>
+        </a>
+        <a class="series-link" href="https://sgs7640.github.io/plus-hub/" target="_blank" rel="noopener noreferrer">
+          <span class="series-mark" aria-hidden="true">+</span>
+          <span class="series-copy"><strong>플러스 시리즈 종합 홈</strong><small>한우플러스 · 머니플러스 · 행복플러스 한곳에서</small></span>
+          <span class="ext" aria-hidden="true">↗</span>
+        </a>
+      </div>
     </section>
 
     <!-- 통합 홈으로 -->
