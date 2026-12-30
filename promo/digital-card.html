@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>플러스 시리즈 디지털 명함 | 한플 · 머플 · 행플</title>
-<meta name="description" content="플러스 시리즈(한우플러스·머니플러스·행복플러스) 대면 홍보용 디지털 명함. 통합 홈과 세 앱을 QR로 바로 열고, 홈 화면에 추가해 앱처럼 사용하세요.">
+<meta name="description" content="플러스 시리즈(머니플러스·한우플러스·행복플러스) 대면 홍보용 디지털 명함. 브랜드별 바로가기와 통합 홈 QR로 세 앱을 바로 열고, 홈 화면에 추가해 앱처럼 사용하세요.">
 <meta name="theme-color" content="#F2F4F6">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="apple-touch-icon" href="../assets/logo-happy.png">
@@ -73,22 +73,49 @@
   .btn-primary{background:var(--brand);color:#fff}
   .btn-gray{background:var(--bg);color:var(--ink)}
   .btn-kakao{background:var(--kakao);color:#191600;font-weight:800}
-  .btn:focus-visible,.qr-toggle:focus-visible,.qr-chip:focus-visible{outline:3px solid #3182F6;outline-offset:2px}
+  .btn:focus-visible,.qr-toggle:focus-visible,.sc:focus-visible{outline:3px solid #3182F6;outline-offset:2px}
 
   /* ── 상단 명함 헤더 ── */
-  .hero{padding-top:22px}
+  .hero{padding-top:20px;padding-bottom:18px}
   .hero .eyebrow{display:block;font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--muted)}
   .hero h1{margin:4px 0 6px;font-size:30px;line-height:1.2;font-weight:800;letter-spacing:-.03em}
   .hero .lead{margin:0;font-size:15.5px;color:var(--body);line-height:1.5;word-break:keep-all}
   .hero .lead b{color:var(--ink);font-weight:700}
 
-  .logo-row{display:flex;justify-content:center;gap:16px;margin:18px 0 0}
-  .logo-item{display:flex;flex-direction:column;align-items:center;gap:5px;width:72px}
-  .logo-item img{width:60px;height:60px;border-radius:16px;background:#fff;border:1px solid var(--line)}
-  .logo-item span{font-size:12.5px;font-weight:700;color:var(--body)}
+  /* ── 섹션 라벨 ── */
+  .sec-label{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:2px 4px -2px}
+  .sec-label h2{margin:0;font-size:17px;line-height:1.3;font-weight:800;letter-spacing:-.02em}
+  .sec-label span{font-size:12.5px;color:var(--muted);font-weight:600;white-space:nowrap}
 
+  /* ── 브랜드 바로가기 (최우선) ── */
+  .shortcuts{display:flex;flex-direction:column;gap:10px}
+  .sc{
+    display:flex;align-items:center;gap:12px;
+    background:var(--card);border-radius:var(--radius);padding:16px;
+    text-decoration:none;color:inherit;
+    -webkit-tap-highlight-color:transparent;
+    transition:transform .12s ease;
+  }
+  .sc:active{transform:scale(.985)}
+  .sc-logo{width:58px;height:58px;border-radius:15px;border:1px solid var(--line);background:#fff;flex:none}
+  .sc-body{flex:1;min-width:0}
+  .sc-name{margin:0;font-size:19px;line-height:1.25;font-weight:800;letter-spacing:-.02em}
+  .sc-sub{margin:4px 0 0;font-size:14px;color:var(--body);line-height:1.42;font-weight:600;word-break:keep-all}
+  .sc-go{
+    flex:none;display:inline-flex;align-items:center;justify-content:center;
+    min-height:40px;padding:0 11px;border-radius:12px;
+    background:var(--brand);color:#fff;
+    font-size:13.5px;font-weight:800;letter-spacing:-.01em;line-height:1;white-space:nowrap;
+  }
+  .sc-go::after{content:"›";margin-left:4px;font-size:15px;line-height:1;transform:translateY(-.5px)}
+  .nw{white-space:nowrap}
+
+  /* ── 대면 스캔용 통합 홈 QR ── */
+  .hub-card{padding-top:18px}
+  .hub-kicker{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--brand)}
+  .hub-card h2{margin:2px 0 0;font-size:21px;line-height:1.3;font-weight:800;letter-spacing:-.02em}
   .hub-qr{
-    margin-top:16px;
+    margin-top:12px;
     background:var(--soft);
     border-radius:22px;
     padding:16px 14px 14px;
@@ -108,16 +135,12 @@
   .app-head{display:flex;align-items:center;gap:12px}
   .app-logo{width:56px;height:56px;border-radius:15px;border:1px solid var(--line);background:#fff;flex:none}
   .app-name{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;min-width:0}
-  .app-name h2{margin:0;font-size:21px;line-height:1.25;font-weight:800;letter-spacing:-.02em}
+  .app-name h3{margin:0;font-size:21px;line-height:1.25;font-weight:800;letter-spacing:-.02em}
   .pill{
     display:inline-block;flex:none;font-size:12px;font-weight:800;line-height:1.3;
     background:var(--gold);color:var(--gold-ink);padding:3px 8px;border-radius:999px;
   }
-  .concept{margin:14px 0 0;font-size:17px;font-weight:700;line-height:1.42;letter-spacing:-.01em;word-break:keep-all}
-  .badge{
-    display:inline-block;font-size:13.5px;font-weight:800;line-height:1.35;letter-spacing:.01em;
-    background:var(--gold);color:var(--gold-ink);padding:5px 11px;border-radius:999px;
-  }
+  .concept{margin:14px 0 0;font-size:17px;font-weight:800;line-height:1.42;letter-spacing:-.01em;word-break:keep-all}
   .desc{margin:8px 0 0;font-size:15px;color:var(--body);line-height:1.5;word-break:keep-all}
   .tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
   .tags li{
@@ -197,8 +220,11 @@
     .page{padding-left:12px;padding-right:12px}
     .card{padding-left:15px;padding-right:15px}
     .hero h1{font-size:27px}
-    .logo-row{gap:10px}
-    .logo-item{width:68px}
+    .sc{padding:14px 12px;gap:10px}
+    .sc-logo{width:52px;height:52px;border-radius:14px}
+    .sc-name{font-size:17px}
+    .sc-sub{font-size:13px}
+    .sc-go{padding:0 9px;font-size:12.5px}
     .concept{font-size:16px}
     .channel-row .btn{font-size:12.5px;gap:4px;padding:0 6px}
     .channel-row svg{width:15px;height:15px}
@@ -213,36 +239,70 @@
     <span class="eyebrow">PLUS SERIES · DIGITAL CARD</span>
     <h1>플러스 시리즈</h1>
     <p class="lead"><b>한플 · 머플 · 행플</b><br>매일 꺼내 쓰는 세 가지 생활 플러스</p>
-
-    <div class="logo-row" aria-label="플러스 시리즈 앱 로고">
-      <div class="logo-item">
-        <img src="../assets/logo-money.png" alt="머니플러스 로고" width="60" height="60">
-        <span>머니플러스</span>
-      </div>
-      <div class="logo-item">
-        <img src="../assets/logo-hanwoo.png" alt="한우플러스 로고" width="60" height="60">
-        <span>한우플러스</span>
-      </div>
-      <div class="logo-item">
-        <img src="../assets/logo-happy.png" alt="행복플러스 로고" width="60" height="60">
-        <span>행복플러스</span>
-      </div>
-    </div>
-
-    <div class="hub-qr">
-      <img src="../assets/qr-hub.png" alt="플러스 시리즈 통합 홈 QR 코드" width="212" height="212">
-      <span class="cap-title">카메라로 스캔해 보세요</span>
-      <span class="cap-sub">플러스 시리즈 통합 홈이 바로 열려요</span>
-      <span class="cap-url">sgs7640.github.io/plus-hub</span>
-    </div>
-
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="https://sgs7640.github.io/plus-hub/" target="_blank" rel="noopener">통합 홈 열기</a>
-      <button class="btn btn-gray" id="shareBtn" type="button">링크 복사 / 카톡 공유</button>
-    </div>
   </header>
 
+  <!-- ── 브랜드 바로가기 3개 (최우선) ── -->
+  <section aria-labelledby="shortcuts-title">
+    <div class="sec-label">
+      <h2 id="shortcuts-title">브랜드 바로가기</h2>
+      <span>눌러서 바로 열기</span>
+    </div>
+    <div class="shortcuts" style="margin-top:10px">
+
+      <!-- 머니플러스 (머플) -->
+      <a class="sc" href="https://sgs7640.github.io/ai-life-benefit/" target="_blank" rel="noopener">
+        <img class="sc-logo" src="../assets/logo-money.png" alt="머니플러스 로고" width="58" height="58">
+        <div class="sc-body">
+          <h3 class="sc-name">머니플러스</h3>
+          <p class="sc-sub">경제를 읽고, 생활에 <span class="nw">바로 쓰는</span> 재테크</p>
+        </div>
+        <span class="sc-go">바로 열기</span>
+      </a>
+
+      <!-- 한우플러스 (한플) -->
+      <a class="sc" href="https://sgs7640.github.io/hanwoo-ai-insight/" target="_blank" rel="noopener">
+        <img class="sc-logo" src="../assets/logo-hanwoo.png" alt="한우플러스 로고" width="58" height="58">
+        <div class="sc-body">
+          <h3 class="sc-name">한우플러스</h3>
+          <p class="sc-sub">한우 시세·유통·<span class="nw">농가 관리·AI 상담</span></p>
+        </div>
+        <span class="sc-go">바로 열기</span>
+      </a>
+
+      <!-- 행복플러스 · 시돈시 (행플) -->
+      <a class="sc" href="https://sgs7640.github.io/plus-hub/happy/" target="_blank" rel="noopener">
+        <img class="sc-logo" src="../assets/logo-happy.png" alt="행복플러스 로고" width="58" height="58">
+        <div class="sc-body">
+          <h3 class="sc-name">행복플러스 · 시돈시</h3>
+          <p class="sc-sub">여유·여행·유튜브·틱톡 (@sidonshi)</p>
+        </div>
+        <span class="sc-go">바로 열기</span>
+      </a>
+
+    </div>
+  </section>
+
   <main style="display:flex;flex-direction:column;gap:14px">
+
+    <!-- ── 대면 스캔용 통합 홈 QR ── -->
+    <section class="card hub-card" aria-labelledby="hub-qr-title">
+      <span class="hub-kicker">대면 스캔용</span>
+      <h2 id="hub-qr-title">통합 홈 QR</h2>
+      <div class="hub-qr">
+        <img src="../assets/qr-hub.png" alt="플러스 시리즈 통합 홈 QR 코드" width="212" height="212">
+        <span class="cap-title">카메라로 스캔해 보세요</span>
+        <span class="cap-sub">플러스 시리즈 통합 홈이 바로 열려요</span>
+        <span class="cap-url">sgs7640.github.io/plus-hub</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://sgs7640.github.io/plus-hub/" target="_blank" rel="noopener">통합 홈 열기</a>
+        <button class="btn btn-gray" id="shareBtn" type="button">링크 복사 / 카톡 공유</button>
+      </div>
+    </section>
+
+    <div class="sec-label">
+      <h2>브랜드별 앱 QR · 설치 안내</h2>
+    </div>
 
     <!-- ── 머니플러스 (머플) ── -->
     <article class="card app" id="money">
@@ -250,10 +310,10 @@
         <img class="app-logo" src="../assets/logo-money.png" alt="머니플러스 로고" width="56" height="56">
         <div class="app-name">
           <span class="pill">머플</span>
-          <h2>머니플러스</h2>
+          <h3>머니플러스</h3>
         </div>
       </div>
-      <p class="concept"><span class="badge">경제·재테크 소식과 교육</span></p>
+      <p class="concept">경제를 읽고, 생활에 바로 쓰는 재테크</p>
       <p class="desc">외우지 않고 체험하는 생활 재테크 · 세계·지정학 뉴스</p>
       <ul class="tags">
         <li>머플뉴스 (세계·지정학)</li>
@@ -280,10 +340,11 @@
         <img class="app-logo" src="../assets/logo-hanwoo.png" alt="한우플러스 로고" width="56" height="56">
         <div class="app-name">
           <span class="pill">한플</span>
-          <h2>한우플러스</h2>
+          <h3>한우플러스</h3>
         </div>
       </div>
-      <p class="concept">한우 경락시세 · 유통 · 농가 · AI 컨설팅 · 현장 실습</p>
+      <p class="concept">한우 시세·유통·농가 관리·AI 상담</p>
+      <p class="desc">한우 경락시세 · 유통 · 농가 · AI 컨설팅 · 현장 실습</p>
       <div class="actions">
         <a class="btn btn-primary" href="https://sgs7640.github.io/hanwoo-ai-insight/" target="_blank" rel="noopener">앱 열기</a>
         <button class="btn btn-gray" type="button" data-install>설치 안내</button>
@@ -303,10 +364,11 @@
         <img class="app-logo" src="../assets/logo-happy.png" alt="행복플러스 로고" width="56" height="56">
         <div class="app-name">
           <span class="pill">행플</span>
-          <h2>행복플러스</h2>
+          <h3>행복플러스 · 시돈시</h3>
         </div>
       </div>
-      <p class="concept">풍경 · 여유 · 여행 · AI 앱 제작기 기록</p>
+      <p class="concept">여유·여행·유튜브·틱톡 (@sidonshi)</p>
+      <p class="desc">풍경 · 여유 · 여행 · AI 앱 제작기 기록</p>
       <div class="channel-row">
         <a class="btn" href="https://www.youtube.com/@sidonshi" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#D93025" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2ZM9.8 15.1V8.9L15.6 12l-5.8 3.1Z"/></svg>
