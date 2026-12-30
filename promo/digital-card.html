@@ -127,6 +127,25 @@
   .add-home-sub{font-size:12.5px;font-weight:600;color:#4E6E60;line-height:1.35;word-break:keep-all}
   .add-home-go{flex:none;font-size:20px;line-height:1;color:var(--brand);transform:translateY(-1px)}
 
+  /* ── 카톡 인앱 상단 1줄 유도 바 (카톡에서만 노출) ── */
+  .kakao-bar{
+    display:flex;align-items:center;gap:7px;width:100%;
+    margin:0;padding:8px 8px 8px 12px;
+    background:var(--kakao);border-radius:16px;color:#191600;
+    position:sticky;top:8px;z-index:40;
+    box-shadow:0 6px 16px rgba(0,0,0,.10);
+  }
+  .kakao-bar[hidden]{display:none}
+  .kb-ico{flex:none;font-size:16px;line-height:1}
+  .kb-txt{flex:1;min-width:0;font-size:12.5px;font-weight:800;letter-spacing:-.03em;line-height:1.25;white-space:nowrap}
+  .kb-btn{
+    flex:none;min-height:36px;padding:0 11px;border:0;border-radius:10px;
+    background:#191F28;color:#fff;font-size:12.5px;font-weight:800;letter-spacing:-.02em;
+    cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;
+  }
+  .kb-btn:active{transform:scale(.97)}
+  .kb-btn:focus-visible{outline:3px solid #3182F6;outline-offset:2px}
+
   /* ── 대면 스캔용 통합 홈 QR ── */
   .hub-card{padding-top:18px}
   .hub-kicker{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--brand)}
@@ -227,6 +246,35 @@
   .m-tip b{color:var(--ink);font-weight:700}
   .modal .btn{margin-top:14px;width:100%}
 
+  /* ── 카톡 외부 브라우저 안내 팝업 ── */
+  dialog#ext-dialog{
+    width:calc(100% - 32px);max-width:404px;max-height:calc(100dvh - 32px);
+    overflow-y:auto;padding:0;border:0;border-radius:24px;
+    background:var(--card);color:var(--ink);
+    box-shadow:0 24px 60px rgba(0,0,0,.22);
+  }
+  dialog#ext-dialog::backdrop{background:rgba(25,31,40,.5)}
+  .ext{position:relative;padding:22px 20px 18px}
+  .ext-close{
+    position:absolute;top:12px;right:12px;width:38px;height:38px;
+    display:grid;place-items:center;border:0;border-radius:50%;
+    background:var(--soft);color:var(--body);font-size:16px;line-height:1;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .ext-close:focus-visible{outline:3px solid #3182F6;outline-offset:2px}
+  .ext-kicker{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--kakao);color:#5C4B00;font-size:12px;font-weight:800;letter-spacing:.02em}
+  .ext h2{margin:8px 0 0;padding-right:34px;font-size:21px;line-height:1.3;font-weight:800;letter-spacing:-.02em}
+  .ext p{margin:8px 0 0;font-size:15px;color:var(--body);line-height:1.5;word-break:keep-all}
+  .ext p b{color:var(--ink);font-weight:700}
+  .ext .btn{width:100%;margin-top:10px}
+  .ext .btn-recommend{margin-top:16px}
+  .ext .skip{
+    display:flex;align-items:center;gap:9px;margin-top:12px;padding:11px 12px;
+    background:var(--soft);border-radius:14px;font-size:13.5px;font-weight:600;color:var(--body);
+    cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  .ext .skip input{width:19px;height:19px;margin:0;flex:none;accent-color:var(--brand)}
+
   /* ── 토스트 ── */
   .toast{
     position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);
@@ -251,6 +299,9 @@
     .add-home{padding:11px 12px;gap:8px}
     .add-home-title{font-size:14px}
     .add-home-sub{font-size:11.5px}
+    .kakao-bar{gap:6px;padding:8px 7px 8px 10px}
+    .kb-txt{font-size:11.5px;letter-spacing:-.04em}
+    .kb-btn{font-size:11.5px;padding:0 9px}
     .channel-row .btn{font-size:12.5px;gap:4px;padding:0 6px}
     .channel-row svg{width:15px;height:15px}
   }
@@ -258,6 +309,13 @@
 </head>
 <body>
 <div class="page">
+
+  <!-- ── 카톡 인앱 상단 1줄 유도 바 (카톡에서만 표시) ── -->
+  <div class="kakao-bar" id="kakaoBar" role="region" aria-label="카톡 밖에서 열기 안내" hidden>
+    <span class="kb-ico" aria-hidden="true">📲</span>
+    <span class="kb-txt">카톡 밖에서 열면 아이콘으로 저장돼요</span>
+    <button class="kb-btn" id="kakaoOpenBtn" type="button">브라우저로 열기</button>
+  </div>
 
   <!-- ── 상단 명함 헤더 ── -->
   <header class="card hero">
@@ -275,7 +333,7 @@
     <div class="shortcuts" style="margin-top:10px">
 
       <!-- 머니플러스 (머플) -->
-      <a class="sc" href="https://sgs7640.github.io/ai-life-benefit/" target="_blank" rel="noopener">
+      <a class="sc" href="https://sgs7640.github.io/ai-life-benefit/" target="_blank" rel="noopener" data-brand="머니플러스">
         <img class="sc-logo" src="../assets/logo-money.png" alt="머니플러스 로고" width="58" height="58">
         <div class="sc-body">
           <h3 class="sc-name">머니플러스</h3>
@@ -285,7 +343,7 @@
       </a>
 
       <!-- 한우플러스 (한플) -->
-      <a class="sc" href="https://sgs7640.github.io/hanwoo-ai-insight/" target="_blank" rel="noopener">
+      <a class="sc" href="https://sgs7640.github.io/hanwoo-ai-insight/" target="_blank" rel="noopener" data-brand="한우플러스">
         <img class="sc-logo" src="../assets/logo-hanwoo.png" alt="한우플러스 로고" width="58" height="58">
         <div class="sc-body">
           <h3 class="sc-name">한우플러스</h3>
@@ -295,7 +353,7 @@
       </a>
 
       <!-- 행복플러스 · 시돈시 (행플) -->
-      <a class="sc" href="https://sgs7640.github.io/plus-hub/happy/" target="_blank" rel="noopener">
+      <a class="sc" href="https://sgs7640.github.io/plus-hub/happy/" target="_blank" rel="noopener" data-brand="행복플러스">
         <img class="sc-logo" src="../assets/logo-happy.png" alt="행복플러스 로고" width="58" height="58">
         <div class="sc-body">
           <h3 class="sc-name">행복플러스 · 시돈시</h3>
@@ -308,7 +366,7 @@
   </section>
 
   <!-- ── 홈 화면에 추가 1줄 유도 ── -->
-  <button class="add-home" id="addHomeBtn" type="button" data-install>
+  <button class="add-home" id="addHomeBtn" type="button">
     <span class="add-home-ico" aria-hidden="true">📲</span>
     <span class="add-home-txt">
       <span class="add-home-title">이 명함을 폰 홈 화면에 추가하기</span>
@@ -487,6 +545,22 @@
   </div>
 </dialog>
 
+<!-- ── 카톡 안내 팝업 (카톡에서 '바로 열기' 누를 때) ── -->
+<dialog id="ext-dialog" aria-labelledby="ext-title">
+  <div class="ext">
+    <button class="ext-close" type="button" data-close-ext aria-label="닫기">✕</button>
+    <span class="ext-kicker">💬 카톡에서 열림</span>
+    <h2 id="ext-title">바로 열기</h2>
+    <p class="ext-desc">카톡 밖에 열면 폰 홈 화면에 <b>아이콘으로 저장</b>해 다음엔 <b>1번만</b> 누르면 돼요!</p>
+    <button class="btn btn-primary btn-recommend" id="extPrimary" type="button">외부 브라우저로 열기 (추천)</button>
+    <button class="btn btn-gray" id="extSecondary" type="button">카톡에서 그냥 열기</button>
+    <label class="skip">
+      <input type="checkbox" id="extSkip">
+      <span>이 안내 다시 보지 않기</span>
+    </label>
+  </div>
+</dialog>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -568,16 +642,123 @@
       dialog.setAttribute("open", "");
     }
   }
+  function closeDialog() {
+    if (typeof dialog.close === "function") dialog.close();
+    else dialog.removeAttribute("open");
+  }
   document.querySelectorAll("[data-install]").forEach(function (btn) {
     btn.addEventListener("click", openDialog);
   });
-  dialog.querySelector("[data-close-dialog]").addEventListener("click", function () {
-    if (typeof dialog.close === "function") dialog.close();
-    else dialog.removeAttribute("open");
-  });
+  dialog.querySelector("[data-close-dialog]").addEventListener("click", closeDialog);
   dialog.addEventListener("click", function (e) {
-    if (e.target === dialog) dialog.close();
+    if (e.target === dialog) closeDialog();
   });
+
+  // ── 홈 화면에 추가 배너: 네이티브 설치 프롬프트 우선, 미지원/iOS는 2단계 안내 모달 ──
+  var deferredPrompt = null;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+  document.getElementById("addHomeBtn").addEventListener("click", function () {
+    if (deferredPrompt) {
+      var dp = deferredPrompt;
+      deferredPrompt = null;
+      try { dp.prompt(); } catch (err) {}
+      if (dp.userChoice && typeof dp.userChoice.then === "function") {
+        dp.userChoice.then(function (res) {
+          if (res && res.outcome === "accepted") showToast("홈 화면에 추가하는 중이에요");
+        }).catch(function () {});
+      }
+      return;
+    }
+    openDialog();
+  });
+
+  // ── 카톡 인앱 브라우저 감지 ──
+  var UA = navigator.userAgent || "";
+  var isKakao = /KAKAOTALK/i.test(UA);
+  var isIOS = /iPhone|iPad|iPod/i.test(UA);
+  var SKIP_KEY = "ph_skip_ext_guide";
+  function skipGuide() {
+    try { return localStorage.getItem(SKIP_KEY) === "1"; } catch (e) { return false; }
+  }
+  function saveSkipGuide() {
+    try { localStorage.setItem(SKIP_KEY, "1"); } catch (e) {}
+  }
+
+  var kakaoBar = document.getElementById("kakaoBar");
+  var extDialog = document.getElementById("ext-dialog");
+  var extTitle = document.getElementById("ext-title");
+  var extPrimary = document.getElementById("extPrimary");
+  var extSecondary = document.getElementById("extSecondary");
+  var extSkip = document.getElementById("extSkip");
+  var extTarget = HUB_URL;
+
+  function openExtDialog() {
+    if (typeof extDialog.showModal === "function") {
+      if (!extDialog.open) extDialog.showModal();
+    } else {
+      extDialog.setAttribute("open", "");
+    }
+  }
+  function closeExtDialog() {
+    if (typeof extDialog.close === "function") extDialog.close();
+    else extDialog.removeAttribute("open");
+  }
+
+  // 안드로이드 카톡: kakaotalk://web/openExternal 로 외부 브라우저 1탭 실행 + 안내 폴백
+  function openInExternalBrowser(url) {
+    var scheme = "kakaotalk://web/openExternal?url=" + encodeURIComponent(url);
+    var left = false;
+    function onVisibility() { if (document.hidden) left = true; }
+    document.addEventListener("visibilitychange", onVisibility);
+    try { window.location.href = scheme; } catch (e) {}
+    setTimeout(function () {
+      document.removeEventListener("visibilitychange", onVisibility);
+      if (left || document.hidden) return;   // 외부 브라우저로 나갔으면 폴백 불필요
+      openDialog();                          // 스킴이 먹히지 않으면 수동 안내로 폴백
+    }, 1500);
+  }
+
+  if (isKakao) {
+    kakaoBar.hidden = false;
+    document.getElementById("kakaoOpenBtn").addEventListener("click", function () {
+      if (isIOS) { openDialog(); return; }   // 아이폰: 사과리 안내 모달
+      openInExternalBrowser(window.location.href);
+    });
+
+    extPrimary.textContent = isIOS ? "안내 보고 열기" : "외부 브라우저로 열기 (추천)";
+
+    // 부랜드 '바로 열기' 3개: 카톡에서는 선택 팝업 먼저 (다시 보지 않기면 즉시 이동)
+    document.querySelectorAll(".shortcuts .sc").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        if (skipGuide()) return;
+        e.preventDefault();
+        extTarget = a.href;
+        var brand = a.getAttribute("data-brand") || "";
+        extTitle.textContent = brand + " 바로 열기";
+        extSkip.checked = false;
+        openExtDialog();
+      });
+    });
+
+    extPrimary.addEventListener("click", function () {
+      if (extSkip.checked) saveSkipGuide();
+      closeExtDialog();
+      if (isIOS) { openDialog(); return; }
+      openInExternalBrowser(extTarget);
+    });
+    extSecondary.addEventListener("click", function () {
+      if (extSkip.checked) saveSkipGuide();
+      closeExtDialog();
+      window.location.href = extTarget;
+    });
+    extDialog.querySelector("[data-close-ext]").addEventListener("click", closeExtDialog);
+    extDialog.addEventListener("click", function (e) {
+      if (e.target === extDialog) closeExtDialog();
+    });
+  }
 })();
 </script>
 </body>
